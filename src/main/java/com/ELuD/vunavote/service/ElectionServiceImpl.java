@@ -18,12 +18,12 @@ public class ElectionServiceImpl implements ElectionService{
         return electionRepo.findByDepartmentId(deptId);
     }
 
-    public Election createElection(Election election, boolean isStaff) {
-        if (!isStaff && election.getType().equals("GENERAL")) {
-            throw new IllegalStateException("Only staff can create general elections");
-        }
-        return electionRepo.save(election);
-    }
+//    public Election createElection(Election election, boolean isStaff) {
+//        if (!isStaff && election.getType().equals("GENERAL")) {
+//            throw new IllegalStateException("Only staff can create general elections");
+//        }
+//        return electionRepo.save(election);
+//    }
 
     public void startElection(Long id, boolean isStaff) {
         if (!isStaff) {
@@ -56,18 +56,26 @@ public class ElectionServiceImpl implements ElectionService{
 
     @Override
     public List<Election> findByType(String type) {
-        return List.of();
+        return electionRepo.findByType(type);
     }
 
-    @Override
-    public Optional<Election> updateElection(Long id, Election updatedElection) {
-        return electionRepo.findById(id)
-                .map(election -> {
-                        election.setTitle(updatedElection.getTitle());
-
-                    return electionRepo.save(election);
-                });
+    public List<Election> findByDepartmentOrGeneral(Long departmentId) {
+        List<Election> general = electionRepo.findByType("GENERAL");
+        List<Election> departmental = electionRepo.findByDepartmentId(departmentId);
+        general.addAll(departmental);
+        return general;
     }
+
+
+//    @Override
+//    public Optional<Election> updateElection(Long id, Election updatedElection) {
+//        return electionRepo.findById(id)
+//                .map(election -> {
+//                        election.setTitle(updatedElection.getTitle());
+//
+//                    return electionRepo.save(election);
+//                });
+//    }
 
     @Override
     public void deleteElection(Long id) {

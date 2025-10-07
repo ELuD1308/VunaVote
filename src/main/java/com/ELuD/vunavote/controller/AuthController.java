@@ -1,5 +1,6 @@
 package com.ELuD.vunavote.controller;
 
+import com.ELuD.vunavote.entity.Staff;
 import com.ELuD.vunavote.entity.User;
 import com.ELuD.vunavote.service.AuthService;
 import lombok.RequiredArgsConstructor;
@@ -12,7 +13,7 @@ public class AuthController {
 
     private final AuthService authService;
 
-    @PostMapping("/register")
+    @PostMapping("/staff/register")
     public User register(@RequestBody User user) {
         return authService.register(user);
     }

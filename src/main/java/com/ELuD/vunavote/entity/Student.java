@@ -36,10 +36,10 @@ public class Student {
     @Column(nullable = false, length = 20)
     private String email;
 
-    @Column(nullable = false, length = 50)     // BCrypt hash (never store plain text)
-    private String passwordHash;
+    @Column(nullable = false, length = 50)
+    private String password;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)      // each student belongs to a department
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(
             name = "department_id",
             nullable = false,
@@ -49,8 +49,5 @@ public class Student {
 
     @Column(nullable = false)                   // admins are students with elevated permissions
     private boolean admin;                      // business rule: admins cannot be candidates
-
-    @Column(nullable = false)                   // allow disabling accounts without deletion
-    private boolean active;
 }
 

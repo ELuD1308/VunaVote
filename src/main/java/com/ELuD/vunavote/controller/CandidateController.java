@@ -4,9 +4,10 @@ import com.ELuD.vunavote.entity.Candidate;
 import com.ELuD.vunavote.service.CandidateService;
 import com.ELuD.vunavote.service.StudentService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/candidate")
@@ -20,4 +21,19 @@ public class CandidateController {
         return candidateService.addCandidate(candidate);
     }
 
+    @GetMapping("/election/{firstName} {lastName}")
+    public Optional<Candidate> getCandidatesByName(@PathVariable String firstName, @PathVariable String lastName) {
+        return candidateService.getCandidateByName(firstName, lastName);
+    }
+
+    @GetMapping("/election/{electionId}")
+    public List<Candidate> getCandidatesByElection(@PathVariable Long electionId) {
+        return candidateService.findByElection(electionId);
+    }
+
+    @DeleteMapping("/{matricNo}")
+    public String deleteCandidate(@PathVariable String matricNo) {
+        candidateService.deleteCandidate(matricNo);
+        return "Candidate removed";
+    }
 }

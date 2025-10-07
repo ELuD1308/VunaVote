@@ -14,7 +14,7 @@ public interface ElectionService {
 
     List<Election> findByType(String type);
 
-    Optional<Election> updateElection(Long id, Election updatedElection);
+//    Optional<Election> updateElection(Long id, Election updatedElection);
 
     void deleteElection(Long id);
 }

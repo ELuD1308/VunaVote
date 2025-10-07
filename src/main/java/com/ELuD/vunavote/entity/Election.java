@@ -28,7 +28,7 @@ public class Election {
     @Column(nullable = false, length = 20)
     private ElectionType type;
 
-    @Enumerated(EnumType.STRING)                // lifecycle: DRAFT, STARTED, ENDED
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private ElectionStatus status;
 

@@ -1,7 +1,6 @@
 package com.ELuD.vunavote.service;
 
 import com.ELuD.vunavote.entity.Candidate;
-import com.ELuD.vunavote.entity.Student;
 
 import java.util.List;
 import java.util.Optional;
@@ -12,6 +11,9 @@ public interface CandidateService {
     Optional<Candidate> findByStudentMatric(String matricNo);
 
     List<Candidate> findByElection(Long electionId);
+
+
+    Optional<Candidate> getCandidateByName (String firstName, String lastName);
 
 //    Candidate updateCandidate(String matricNo, Candidate updatedCandidate);
 

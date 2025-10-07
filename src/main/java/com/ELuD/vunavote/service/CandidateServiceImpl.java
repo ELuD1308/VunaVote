@@ -33,6 +33,11 @@ public class CandidateServiceImpl implements CandidateService {
         return candidateRepo.findByElectionId(electionId);
     }
 
+    @Override
+    public Optional<Candidate> getCandidateByName(String firstName, String lastName) {
+        return candidateRepo.findByName(firstName, lastName);
+    }
+
 //    @Override
 //    public Candidate updateCandidate(String matricNo, Candidate updatedCandidate) {
 //        Student student = studentRepo.findByMatricNo(matricNo)

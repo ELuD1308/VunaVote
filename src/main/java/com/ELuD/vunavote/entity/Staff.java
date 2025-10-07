@@ -30,8 +30,8 @@ public class Staff {
     @Column(nullable = false, length = 120)
     private String email;
 
-    @Column(nullable = false, length = 100)     // BCrypt hash
-    private String passwordHash;
+    @Column(nullable = false, length = 100)
+    private String password;
 
     @Column(nullable = false)
     private boolean active;
