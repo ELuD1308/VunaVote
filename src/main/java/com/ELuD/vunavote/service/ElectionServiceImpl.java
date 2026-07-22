@@ -1,6 +1,7 @@
 package com.ELuD.vunavote.service;
 
 import com.ELuD.vunavote.entity.Election;
+import com.ELuD.vunavote.entity.Student;
 import com.ELuD.vunavote.repository.ElectionRepo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -9,10 +10,13 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-@RequiredArgsConstructor
 public class ElectionServiceImpl implements ElectionService{
 
     private final ElectionRepo electionRepo;
+
+    public ElectionServiceImpl(ElectionRepo electionRepo) {
+        this.electionRepo = electionRepo;
+    }
 
     public List<Election> getElectionsByDepartment(Long deptId) {
         return electionRepo.findByDepartmentId(deptId);
@@ -29,7 +33,6 @@ public class ElectionServiceImpl implements ElectionService{
         if (!isStaff) {
             throw new IllegalStateException("Only staff can start elections");
         }
-        // fetch, set status = ACTIVE, save
     }
 
     public void endElection(Long id, boolean isStaff) {
@@ -60,19 +63,19 @@ public class ElectionServiceImpl implements ElectionService{
     }
 
     @Override
-    public Optional<Election> updateElection(Long id, Election updatedElection) {
-        return electionRepo.findById(id)
-                .map(election -> {
-                        election.setTitle(updatedElection.getTitle());
-
-                    return electionRepo.save(election);
-                });
-    }
-
-    @Override
     public void deleteElection(Long id) {
         Election election = electionRepo.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("No election with inputted id"));
         electionRepo.delete(election);
+    }
+
+    @Override
+    public List<Election> getAllElections() {
+        return electionRepo.findAll();
+    }
+
+    @Override
+    public List<Election> getAvailableElections(Student student) {
+        return null;
     }
 }

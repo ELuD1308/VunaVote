@@ -15,4 +15,6 @@ public interface DepartmentService {
     Optional<Department> updateDepartment(Long id, Department updatedDepartment);
 
     void deleteDepartment(String name);
+
+    List<Department> getAllDepartments();
 }

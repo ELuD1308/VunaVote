@@ -5,13 +5,15 @@ import com.ELuD.vunavote.entity.Vote;
 import java.util.List;
 
 public interface VoteService {
-    Vote castVote(Vote vote, String matricNo, String electionName, String candidateFirstName, String candidateLastName);
+    Vote castVote(String matricNo, String electionName, String candidateFirstName, String candidateLastName);
 
 //    Optional<Vote> findByStudentMatric(String matricNo);
 
     List<Vote> findByElection(Long electionId);
 
-//    Optional<Vote> updateVote(String matricNo, Vote updatedVote);
+    List<Vote> getVotesByStudent(String matricNo);
 
-    void deleteVote(String matricNo);
+    List<Vote> getVotesByElection(Long electionId);
+
+//    Map<String, Long> countVotesByCandidate(Long electionId);
 }

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: header"></head>
+<body>
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center fw-bold">Welcome, <span th:text="${studentName}">Student</span></h2>
+
+    <!-- ✅ Elections List -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Available Elections</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-striped table-hover">
+                <thead>
+                <tr>
+                    <th>Election Title</th>
+                    <th>Type</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="election : ${elections}">
+                    <td th:text="${election.title}">General Election</td>
+                    <td th:text="${election.type}">Departmental</td>
+                    <td>
+                        <a th:href="@{'/student/elections/' + ${election.id}}" class="btn btn-sm btn-outline-primary">View & Vote</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ✅ My Votes Summary -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">My Votes</h5>
+        </div>
+        <div class="card-body">
+            <ul class="list-group" th:if="${votes != null and !votes.isEmpty()}">
+                <li class="list-group-item d-flex justify-content-between align-items-center"
+                    th:each="vote : ${votes}">
+                    <span>
+                        <strong th:text="${vote.electionTitle}">General Election</strong> —
+                        <span th:text="${vote.positionName}">President</span>
+                    </span>
+                    <span class="badge bg-primary rounded-pill" th:text="${vote.candidateName}">John Doe</span>
+                </li>
+            </ul>
+            <p class="text-muted text-center" th:if="${votes == null or votes.isEmpty()}">
+                You haven't voted in any election yet.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

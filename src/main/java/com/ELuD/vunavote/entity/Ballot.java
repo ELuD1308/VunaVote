@@ -3,6 +3,7 @@ package com.ELuD.vunavote.entity;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.OffsetDateTime;
+import java.util.List;
 
 @Entity
 @Table(
@@ -34,13 +35,13 @@ public class Ballot {
     )
     private Election election;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)          // ballot belongs to a specific student
+    @ManyToMany(fetch = FetchType.LAZY )          // ballot belongs to a specific student
     @JoinColumn(
             name = "student_id",
             nullable = false,
             foreignKey = @ForeignKey(name = "fk_ballot_student")
     )
-    private Student student;
+    private List<Student> student;
 
     @Column(nullable = false)                                     // when the ballot was CAST (set when voting completes)
     private OffsetDateTime castAt;

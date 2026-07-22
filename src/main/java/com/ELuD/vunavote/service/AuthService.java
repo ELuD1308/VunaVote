@@ -7,5 +7,7 @@ public interface AuthService {
 
     String login(String username, String password);
 
+    User loginAndReturn(String username, String password);
+
     void logout();
 }

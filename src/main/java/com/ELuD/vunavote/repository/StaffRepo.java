@@ -8,4 +8,6 @@ import java.util.Optional;
 public interface StaffRepo extends JpaRepository<Staff, Long> {
     Optional<Staff> findByEmail(String email);
     boolean existsByEmail(String email);
+
+    Optional<Staff> findByStaffNo(String staffNo);
 }

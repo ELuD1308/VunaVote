@@ -37,5 +37,37 @@ public class Position {
 
     @Column(nullable = false)                                     // how many candidates a voter may choose in this position
     private int maxSelections;                                    // e.g., 1 for President; >1 for council seats
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Election getElection() {
+        return election;
+    }
+
+    public void setElection(Election election) {
+        this.election = election;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int getMaxSelections() {
+        return maxSelections;
+    }
+
+    public void setMaxSelections(int maxSelections) {
+        this.maxSelections = maxSelections;
+    }
 }
 

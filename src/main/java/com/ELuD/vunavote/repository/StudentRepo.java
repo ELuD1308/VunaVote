@@ -9,10 +9,9 @@ import java.util.Optional;
 public interface StudentRepo extends JpaRepository<Student, Long> {
     List<Student> findByDepartmentId(Long departmentId);
 
-    Student registerStudent(Student student);
-
-    @Override
     Optional<Student> findById(Long id);
 
     Optional<Student> findByMatricNo(String matricNo);
+
+    Student findByEmail(String email);
 }

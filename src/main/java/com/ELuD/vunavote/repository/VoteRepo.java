@@ -1,5 +1,7 @@
 package com.ELuD.vunavote.repository;
 
+import com.ELuD.vunavote.entity.Election;
+import com.ELuD.vunavote.entity.Student;
 import com.ELuD.vunavote.entity.Vote;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -9,10 +11,9 @@ import java.util.Optional;
 public interface VoteRepo extends JpaRepository<Vote, Long> {
     List<Vote> findByElectionId(Long electionId);
 
-    List<Vote> findByCandidateId(Long candidateId);
+    boolean existsByStudentAndElection(Student student, Election election);
 
-    Optional<Vote> findByMatricNo(String matricNo);
+    List<Vote> findAllByStudent(Student student);
 
-    boolean existsByStudentIdAndElectionId(Long studentId, Long electionId);
-    // to prevent double voting
+    List<Vote> findByStudentId(Long id);
 }

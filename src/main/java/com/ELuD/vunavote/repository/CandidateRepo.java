@@ -8,7 +8,8 @@ import java.util.List;
 import java.util.Optional;
 
 public interface CandidateRepo extends JpaRepository<Candidate, Long> {
-    Optional<Candidate> findByName(String firstName, String lastName);
+    Optional<Candidate> findByStudentId(Long studentId);
+
 
     List<Candidate> findByElectionId(Long electionId);
 

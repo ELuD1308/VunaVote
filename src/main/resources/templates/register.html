@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: header"></head>
+<body>
+
+<div class="d-flex justify-content-center align-items-center vh-100">
+    <div class="card shadow-lg p-4" style="width: 450px;">
+        <h3 class="text-center mb-4">VunaVote Registration</h3>
+
+        <form th:action="@{/auth/register}" method="post" th:object="${user}">
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" id="username" class="form-control" th:field="*{username}" placeholder="Enter username" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" id="email" class="form-control" th:field="*{email}" placeholder="Enter email" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="role" class="form-label">Role</label>
+                <select id="role" class="form-select" th:field="*{role}" required>
+                    <option value="">Select role</option>
+                    <option value="STUDENT">Student</option>
+                    <option value="STAFF">Staff</option>
+                    <option value="ADMIN">Admin</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" id="password" class="form-control" th:field="*{password}" placeholder="Enter password" required>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-success">Register</button>
+            </div>
+
+            <div class="text-center mt-3">
+                <small>Already have an account?
+                    <a th:href="@{/login}" class="text-decoration-none">Login here</a>
+                </small>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="text-center mt-3">
+    <a th:href="@{/login}">Already have an account? Login</a>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

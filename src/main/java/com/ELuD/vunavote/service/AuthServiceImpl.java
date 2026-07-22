@@ -2,16 +2,19 @@ package com.ELuD.vunavote.service;
 
 import com.ELuD.vunavote.entity.User;
 import com.ELuD.vunavote.repository.UserRepo;
-import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
-@RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
 
     private final UserRepo userRepo;
     private final PasswordEncoder passwordEncoder;
+
+    public AuthServiceImpl(UserRepo userRepo, PasswordEncoder passwordEncoder) {
+        this.userRepo = userRepo;
+        this.passwordEncoder = passwordEncoder;
+    }
 
     @Override
     public User register(User user) {
@@ -29,6 +32,18 @@ public class AuthServiceImpl implements AuthService {
         }
 
         return "Login successful for " + user.getRole();
+    }
+
+    @Override
+    public User loginAndReturn(String username, String password) {
+        User user = userRepo.findByUsername(username)
+                .orElseThrow(() -> new IllegalArgumentException("Invalid username or password"));
+
+        if (!passwordEncoder.matches(password, user.getPassword())) {
+            throw new IllegalArgumentException("Invalid username or password");
+        }
+
+        return user;
     }
 
     @Override

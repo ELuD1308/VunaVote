@@ -13,8 +13,11 @@ import java.util.Optional;
 @Service
 @RequiredArgsConstructor
 public class DepartmentServiceImpl implements DepartmentService{
-    private static final Log log = LogFactory.getLog(DepartmentServiceImpl.class);
     DepartmentRepo departmentRepo;
+
+    public DepartmentServiceImpl(DepartmentRepo departmentRepo) {
+        this.departmentRepo = departmentRepo;
+    }
 
     @Override
     public Department addDepartment(Department department) {
@@ -54,5 +57,10 @@ public class DepartmentServiceImpl implements DepartmentService{
     public void deleteDepartment(String name) {
         Department department = departmentRepo.findByName(name)
                 .orElseThrow(() -> new IllegalArgumentException("Department not found"));
+    }
+
+    @Override
+    public List<Department> getAllDepartments() {
+        return departmentRepo.findAll();
     }
 }

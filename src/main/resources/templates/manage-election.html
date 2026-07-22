@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Elections</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Manage Elections</h3>
+        <a href="/staff/elections/create" class="btn btn-primary">+ New Election</a>
+    </div>
+
+    <table class="table table-bordered table-hover bg-white shadow-sm">
+        <thead class="table-light">
+        <tr>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Department</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="election : ${elections}">
+            <td th:text="${election.title}"></td>
+            <td th:text="${election.type}"></td>
+            <td>
+                <span th:text="${election.status}"
+                      th:classappend="${election.status == 'ACTIVE'} ? 'badge bg-success' :
+                                      (election.status == 'ENDED') ? 'badge bg-secondary' : 'badge bg-warning'">
+                </span>
+            </td>
+            <td th:text="${election.department.name}"></td>
+            <td>
+                <div class="btn-group">
+                    <form th:action="@{/staff/elections/start/{id}(id=${election.id})}" method="post">
+                        <button type="submit" class="btn btn-success btn-sm">Start</button>
+                    </form>
+                    <form th:action="@{/staff/elections/end/{id}(id=${election.id})}" method="post">
+                        <button type="submit" class="btn btn-danger btn-sm">End</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -33,10 +33,10 @@ public class Student {
     @Column(nullable = false, length = 10)
     private String otherName;
 
-    @Column(nullable = false, length = 20)
+    @Column(nullable = false, length = 15)
     private String email;
 
-    @Column(nullable = false, length = 50)     // BCrypt hash (never store plain text)
+    @Column(nullable = false, length = 40)     // BCrypt hash (never store plain text)
     private String passwordHash;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)      // each student belongs to a department
@@ -52,5 +52,85 @@ public class Student {
 
     @Column(nullable = false)                   // allow disabling accounts without deletion
     private boolean active;
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getMatricNo() {
+        return matricNo;
+    }
+
+    public void setMatricNo(String matricNo) {
+        this.matricNo = matricNo;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getOtherName() {
+        return otherName;
+    }
+
+    public void setOtherName(String otherName) {
+        this.otherName = otherName;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPasswordHash() {
+        return passwordHash;
+    }
+
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
+
+    public Department getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(Department department) {
+        this.department = department;
+    }
+
+    public boolean isAdmin() {
+        return admin;
+    }
+
+    public void setAdmin(boolean admin) {
+        this.admin = admin;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
 }
 
